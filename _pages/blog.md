@@ -101,6 +101,10 @@ pagination:
 
 {% endif %}
 
+  {% if site.posts.size == 0 %}
+  <p class="text-center text-muted mt-5">No posts yet.</p>
+  {% endif %}
+
   <ul class="post-list">
 
     {% if page.pagination.enabled %}

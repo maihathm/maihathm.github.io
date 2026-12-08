@@ -4,11 +4,6 @@ title: about
 permalink: /
 subtitle: Master's student · <a href="https://dlmsl.csie.ncu.edu.tw">DLMSL</a>, National Central University, Taiwan
 
-profile:
-  align: right
-  image: # đặt ảnh vào assets/img/ rồi ghi tên file ở đây
-  image_circular: false
-
 selected_papers: false
 social: true
 
@@ -16,7 +11,7 @@ announcements:
   enabled: false
 
 latest_posts:
-  enabled: true
+  enabled: false
   scrollable: true
   limit: 3
 ---
