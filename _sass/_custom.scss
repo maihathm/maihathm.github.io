@@ -1,0 +1,159 @@
+/*******************************************************************************
+ * Site-specific styles for maihathm.github.io
+ * Accent colours that match the avatar, plus about-page polish.
+ * Works with al-folio's light/dark switch via html[data-theme="dark"].
+ ******************************************************************************/
+
+:root {
+  --global-theme-color: #4f46e5;
+  --global-hover-color: #4f46e5;
+  --site-accent-2: #0d9488;
+  --site-accent-soft: rgba(79, 70, 229, 0.08);
+  --site-accent-border: rgba(79, 70, 229, 0.22);
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #2dd4bf;
+  --global-hover-color: #2dd4bf;
+  --site-accent-2: #818cf8;
+  --site-accent-soft: rgba(45, 212, 191, 0.08);
+  --site-accent-border: rgba(45, 212, 191, 0.25);
+}
+
+// ---------- Header ----------
+.post-header .post-title {
+  position: relative;
+  padding-bottom: 0.4rem;
+}
+
+.post-header .post-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--global-theme-color), var(--site-accent-2));
+}
+
+// ---------- Avatar ----------
+.profile {
+  img.rounded-circle {
+    padding: 5px;
+    background: linear-gradient(135deg, var(--global-theme-color), var(--site-accent-2));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transition: transform 0.25s ease;
+  }
+
+  img.rounded-circle:hover {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+
+  .more-info {
+    font-family: inherit;
+    text-align: center;
+    margin-top: 0.9rem;
+    line-height: 1.55;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      color: var(--global-text-color);
+    }
+  }
+}
+
+// On phones the profile is full width: keep the avatar a sensible size.
+@media (max-width: 575.98px) {
+  .profile img.rounded-circle {
+    max-width: 200px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .profile {
+    margin-bottom: 1.25rem;
+  }
+}
+
+// ---------- Interest chips ----------
+.interest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--global-theme-color);
+    background: var(--site-accent-soft);
+    border: 1px solid var(--site-accent-border);
+  }
+}
+
+// ---------- Highlight cards ----------
+.highlight-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .highlight-cards {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+
+.highlight-card {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-top: 3px solid var(--global-theme-color);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-icon {
+    font-size: 1.3rem;
+    color: var(--global-theme-color);
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.3rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--global-text-color-light);
+  }
+}
+
+// ---------- Social links ----------
+.social .contact-icons a {
+  display: inline-block;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
