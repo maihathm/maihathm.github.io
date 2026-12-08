@@ -1,0 +1,27 @@
+# Được ghi đè bởi cv/cv.yml trong MyNAS khi bấm Xuất bản.
+cv:
+  name: Mai Xuân Hà
+  label: Master's student, NLP & Computer Vision
+  email: maixuanhathm@gmail.com
+
+  social_networks:
+    - network: GitHub
+      username: maihathm
+    - network: LinkedIn
+      username: hà-mai-89ab92175
+
+  sections:
+    Education:
+      - institution: Ton Duc Thang University
+        area: Computer Science
+        studyType: ""
+    Experience:
+      - company: DLMSL, National Central University
+        position: Master's student
+        location: Taoyuan, Taiwan
+        url: https://dlmsl.csie.ncu.edu.tw
+    Skills:
+      - name: Machine learning
+        keywords: [Python, TensorFlow]
+      - name: Web
+        keywords: [TypeScript, React, Node.js, Express, Java Spring Boot, PHP Laravel, MongoDB, MySQL, Firebase]
