@@ -157,3 +157,32 @@ html[data-theme="dark"] {
     transform: translateY(-3px);
   }
 }
+
+// ---------- Social icons: smaller, accent on hover ----------
+.social .contact-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 1.6rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--site-accent-border);
+    background: var(--site-accent-soft);
+    color: var(--global-theme-color);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  a:hover {
+    transform: translateY(-2px);
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+
+  i { font-size: 1.25rem; }
+}
