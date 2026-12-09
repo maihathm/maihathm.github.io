@@ -102,7 +102,11 @@ pagination:
 {% endif %}
 
   {% if site.posts.size == 0 %}
-  <p class="text-center text-muted mt-5">No posts yet.</p>
+  <div class="blog-empty">
+    <div class="blog-empty-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+    <h3>The first post is on its way</h3>
+    <p>Notes on the papers I read and what I learn doing NLP and computer vision research. Until then, have a look at my <a href="{{ '/cv/' | relative_url }}">CV</a> or the <a href="{{ '/' | relative_url }}">about page</a>.</p>
+  </div>
   {% endif %}
 
   <ul class="post-list">

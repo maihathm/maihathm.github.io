@@ -1,0 +1,24 @@
+{% comment %} Ghi đè al_folio_cv: timeline gọn, không vỡ khi mục không có ngày. {% endcomment %}
+<div class="cv-timeline">
+  {% for entry in entries %}
+    {% include cv/_date.liquid %}
+    {% capture org %}{% if entry.name %}{{ entry.name }}{% elsif entry.company %}{{ entry.company }}{% elsif entry.organization %}{{ entry.organization }}{% endif %}{% endcapture %}
+    {% assign org = org | strip %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <h4 class="cv-entry-title">
+          {% if entry.url %}<a href="{{ entry.url }}" target="_blank" rel="noopener">{{ entry.position }}</a>{% else %}{{ entry.position }}{% endif %}
+        </h4>
+        {% if cv_date != '' %}<span class="cv-date">{{ cv_date }}</span>{% endif %}
+      </div>
+      {% if org != '' %}<div class="cv-entry-org">{{ org }}</div>{% endif %}
+      {% if entry.location %}<div class="cv-entry-meta"><i class="fa-solid fa-location-dot"></i> {{ entry.location }}</div>{% endif %}
+      {% if entry.summary %}<p class="cv-entry-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+      {% if entry.highlights %}
+        <ul class="cv-entry-list">
+          {% for item in entry.highlights %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,13 @@
+{% comment %} Tính nhãn thời gian cho một mục CV (RenderCV hoặc JSONResume). Kết quả trong biến cv_date (rỗng nếu không có ngày). {% endcomment %}
+{% capture s %}{% if entry.start_date %}{{ entry.start_date }}{% elsif entry.startDate %}{{ entry.startDate }}{% endif %}{% endcapture %}
+{% capture e %}{% if entry.end_date %}{{ entry.end_date }}{% elsif entry.endDate %}{{ entry.endDate }}{% endif %}{% endcapture %}
+{% capture p %}{% if entry.date %}{{ entry.date }}{% elsif entry.releaseDate %}{{ entry.releaseDate }}{% endif %}{% endcapture %}
+{% assign s = s | strip %}{% assign e = e | strip %}{% assign p = p | strip %}
+{% if s != '' %}
+  {% assign y1 = s | split: '-' | first %}{% assign y2 = e | split: '-' | first | default: 'Present' %}
+  {% assign cv_date = y1 | append: ' – ' | append: y2 %}
+{% elsif p != '' %}
+  {% assign cv_date = p | split: '-' | first %}
+{% else %}
+  {% assign cv_date = '' %}
+{% endif %}

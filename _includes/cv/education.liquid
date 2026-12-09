@@ -1,0 +1,23 @@
+{% comment %} Ghi đè al_folio_cv: timeline gọn, không vỡ khi mục không có ngày. {% endcomment %}
+<div class="cv-timeline">
+  {% for entry in entries %}
+    {% include cv/_date.liquid %}
+    {% capture degree %}{% if entry.studyType and entry.studyType != '' %}{{ entry.studyType }}{% elsif entry.degree %}{{ entry.degree }}{% endif %}{% endcapture %}
+    {% assign degree = degree | strip %}
+    {% capture title %}{% if degree != '' and entry.area %}{{ degree }}, {{ entry.area }}{% elsif degree != '' %}{{ degree }}{% elsif entry.area %}{{ entry.area }}{% else %}{{ entry.institution }}{% endif %}{% endcapture %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <h4 class="cv-entry-title">{% if entry.url %}<a href="{{ entry.url }}" target="_blank" rel="noopener">{{ title | strip }}</a>{% else %}{{ title | strip }}{% endif %}</h4>
+        {% if cv_date != '' %}<span class="cv-date">{{ cv_date }}</span>{% endif %}
+      </div>
+      {% if entry.area or degree != '' %}<div class="cv-entry-org">{{ entry.institution }}</div>{% endif %}
+      {% if entry.location %}<div class="cv-entry-meta"><i class="fa-solid fa-location-dot"></i> {{ entry.location }}</div>{% endif %}
+      {% if entry.highlights %}
+        <ul class="cv-entry-list">
+          {% for item in entry.highlights %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% if entry.courses %}<div class="cv-chips">{% for c in entry.courses %}<span class="cv-chip">{{ c }}</span>{% endfor %}</div>{% endif %}
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,9 @@
+{% comment %} Ghi đè al_folio_cv: mỗi nhóm kỹ năng là một dòng chip. {% endcomment %}
+<div class="cv-skills">
+  {% for entry in entries %}
+    <div class="cv-skill-row">
+      <div class="cv-skill-name">{% if entry.icon %}<i class="{{ entry.icon }}"></i> {% endif %}{{ entry.name }}{% if entry.level %} <span class="cv-skill-level">{{ entry.level }}</span>{% endif %}</div>
+      <div class="cv-chips">{% for k in entry.keywords %}<span class="cv-chip">{{ k }}</span>{% endfor %}</div>
+    </div>
+  {% endfor %}
+</div>
