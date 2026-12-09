@@ -137,6 +137,9 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 blog_name: Blog # blog_name will be displayed in your blog page
 blog_description: research notes and paper reading
 permalink: /blog/:year/:title/
+# GitHub builds in UTC; a news item dated today in an east-of-UTC timezone would
+# otherwise count as "future" and be listed but never written (404).
+future: true
 lsi: false # produce an index for related posts
 
 # Pagination
