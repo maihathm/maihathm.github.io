@@ -1,0 +1,19 @@
+- title: Attention Is All You Need
+  authors:
+    - Ashish Vaswani
+    - Noam Shazeer
+    - Niki Parmar
+    - Jakob Uszkoreit
+    - Llion Jones
+    - Aidan N. Gomez
+    - Lukasz Kaiser
+    - Illia Polosukhin
+  year: 2017
+  venue: NeurIPS
+  url: https://arxiv.org/abs/1706.03762
+  tags:
+    - transformer
+    - nlp
+    - mẫu
+  status: done
+  summary: Paper mẫu để thử Research Hub. Có thể xóa sau.
