@@ -9,7 +9,7 @@ last_name: Hà
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic page: CV, research notes and blog.
+  Personal academic page: CV, a daily AI digest and a reading list.
 footer_text: >
   Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>, hosted by GitHub Pages.
 keywords: Mai Xuan Ha, machine learning, NLP, computer vision # add your own keywords or leave empty

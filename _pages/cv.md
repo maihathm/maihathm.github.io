@@ -6,6 +6,4 @@ nav: true
 nav_order: 5
 cv_format: rendercv # options: rendercv, jsonresume
 description: Curriculum vitae.
-toc:
-  sidebar: left
 ---

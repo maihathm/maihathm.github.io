@@ -37,7 +37,7 @@ My research interests are **Natural Language Processing** and **Computer Vision*
   <li>Web Systems</li>
 </ul>
 
-This site collects my CV, research notes and papers I find worth reading.
+This site collects my CV, a daily AI digest and papers I find worth reading.
 
 <div class="highlight-cards">
   <div class="highlight-card">

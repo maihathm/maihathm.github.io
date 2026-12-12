@@ -293,7 +293,7 @@ article .card {
   display: inline-flex; align-items: center; gap: 0.4rem;
   margin-top: 0.6rem;
   padding: 0.1rem 0.55rem !important;
-  font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: 0.8rem; font-weight: 500; text-transform: capitalize;
   color: var(--global-text-color-light);
   border: 1px solid var(--global-divider-color); border-radius: 8px;
 }
@@ -317,3 +317,60 @@ html ninja-keys {
 ninja-keys::part(ninja-input-wrapper) { border-bottom: 1px solid var(--global-divider-color); }
 ninja-keys::part(ninja-input) { font-size: 1.05rem; }
 ninja-keys::part(actions-list) { padding: 0.35rem; }
+
+// ---------- Nền chuyển động ----------
+// Ba vệt sáng mờ theo màu nhấn trôi rất chậm sau nội dung, cộng lưới chấm mờ dần xuống dưới.
+// Chỉ dùng CSS (không JS); tắt chuyển động khi người xem chọn giảm chuyển động.
+:root {
+  --site-glow-1: rgba(79, 70, 229, 0.22);
+  --site-glow-2: rgba(13, 148, 136, 0.18);
+  --site-glow-3: rgba(124, 58, 237, 0.14);
+  --site-dot: rgba(15, 23, 42, 0.07);
+}
+html[data-theme="dark"] {
+  --site-glow-1: rgba(45, 212, 191, 0.2);
+  --site-glow-2: rgba(129, 140, 248, 0.24);
+  --site-glow-3: rgba(168, 85, 247, 0.16);
+  --site-dot: rgba(255, 255, 255, 0.055);
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  inset: -20vmax;
+  background:
+    radial-gradient(36vmax 36vmax at 20% 24%, var(--site-glow-1), transparent 62%),
+    radial-gradient(32vmax 32vmax at 80% 16%, var(--site-glow-2), transparent 60%),
+    radial-gradient(40vmax 40vmax at 62% 86%, var(--site-glow-3), transparent 62%);
+  filter: blur(20px);
+  will-change: transform;
+  animation: site-drift 36s ease-in-out infinite alternate;
+}
+body::after {
+  inset: 0;
+  background-image: radial-gradient(var(--site-dot) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 65%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 65%);
+}
+@keyframes site-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(4vmax, -3vmax, 0) rotate(7deg) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 3vmax, 0) rotate(-5deg) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+// Thanh menu trong mờ để nền lộ ra phía sau.
+#navbar.navbar {
+  background-color: color-mix(in srgb, var(--global-bg-color) 72%, transparent) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+}
+footer.sticky-bottom, footer.fixed-bottom, footer {
+  background-color: transparent !important;
+}
