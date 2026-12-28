@@ -1,0 +1,237 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Điểm tin AI 28/12/2026 · AI digest 2026-12-28 | Mai Xuân Hà </title> <meta name="author" content="Mai Xuân Hà"> <meta name="description" content="Bản tin hôm nay bàn về việc lặp lớp tích chập, hợp nhất mô hình không cần huấn luyện và cách kiểm soát hành vi của agent. · Today's digest covers looped convolutions, training-free model merging, and ways to control agent behavior."> <meta name="keywords" content="Mai Xuan Ha, machine learning, NLP, computer vision"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%9A&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://maihathm.github.io/news/2026-12-28/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Mai</span> Xuân Hà </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/news/">news <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/reading/">reading </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Điểm tin AI 28/12/2026 · AI digest 2026-12-28</h1> <p class="post-meta"> Created on December 28, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </p> </header> <article class="post-content"> <div id="markdown-content"> <style>.wbn{--wbn-line:var(--global-divider-color,rgba(0,0,0,.1));--wbn-accent:var(--global-theme-color,#4f46e5);--wbn-muted:var(--global-text-color-light,#6b7280);--wbn-text:var(--global-text-color,#111)}
+.wbn input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.wbn-bar{display:flex;gap:1.5rem;margin:0 0 2rem;border-bottom:1px solid var(--wbn-line)}
+.wbn-bar label{margin:0 0 -1px;padding:.55rem 0;border-bottom:2px solid transparent;cursor:pointer;font-size:.9rem;color:var(--wbn-muted)}
+.wbn-bar label:hover{color:var(--wbn-text)}
+#wbn-vi:checked~.wbn-bar label[for=wbn-vi],#wbn-en:checked~.wbn-bar label[for=wbn-en],#wbn-all:checked~.wbn-bar label[for=wbn-all]{color:var(--wbn-text);border-bottom-color:var(--wbn-accent)}
+#wbn-vi:focus-visible~.wbn-bar label[for=wbn-vi],#wbn-en:focus-visible~.wbn-bar label[for=wbn-en],#wbn-all:focus-visible~.wbn-bar label[for=wbn-all]{outline:2px solid var(--wbn-accent);outline-offset:3px}
+#wbn-vi:checked~.wbn-main .en,#wbn-en:checked~.wbn-main .vi{display:none}
+#wbn-all:checked~.wbn-main span.en::before{content:" · "}
+.wbn-lh{display:none}
+#wbn-all:checked~.wbn-main .wbn-lh{display:block;margin:0 0 .4rem;font-size:.82rem;font-weight:600;color:var(--wbn-muted)}
+#wbn-all:checked~.wbn-main .wbn-langs{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem}
+.wbn-lead{margin:0 0 2.25rem;font-size:1.15rem;line-height:1.7;color:var(--wbn-text)}
+.wbn-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem 2rem;margin:0 0 1rem;padding:0 0 2rem;border-bottom:1px solid var(--wbn-line)}
+.wbn-toc ol{margin:0;padding:0;list-style:none}
+.wbn-toc li{display:flex;gap:.6rem;margin:0 0 .5rem;font-size:.92rem;line-height:1.45}
+.wbn-toc li b{flex:none;font-weight:500;font-variant-numeric:tabular-nums;color:var(--wbn-muted)}
+.wbn-toc a{color:var(--wbn-text);text-decoration:none}
+.wbn-toc a:hover{color:var(--wbn-accent)}
+.wbn-eyebrow{margin:0 0 .6rem;font-size:.88rem;font-weight:600;color:var(--wbn-accent)}
+.wbn-sec{margin:2.75rem 0 0}
+.wbn-sec>h2{display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:1.2rem!important;font-weight:600;color:var(--wbn-text)}
+.wbn-sec>h2 .wbn-c{font-size:.85rem;font-weight:500;color:var(--wbn-accent)}
+.wbn-item{padding:1.6rem 0;border-bottom:1px solid var(--wbn-line);scroll-margin-top:5rem}
+.wbn-item:last-child{border-bottom:0}
+.wbn-meta{display:flex;gap:.75rem;margin:0 0 .35rem;font-size:.8rem;color:var(--wbn-muted)}
+.wbn-meta b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--wbn-accent)}
+.wbn-title{margin:0 0 .85rem!important;font-size:1.22rem!important;font-weight:600;line-height:1.4}
+.wbn-title a{color:var(--wbn-text)!important;text-decoration:none}
+.wbn-title a:hover{color:var(--wbn-accent)!important}
+.wbn-title a::after{content:" \2197";font-weight:400;font-size:.85em;color:var(--wbn-muted)}
+.wbn-item p{margin:0 0 .7rem;line-height:1.75}
+.wbn-item p:last-child{margin-bottom:0}
+.wbn-take{color:color-mix(in srgb,var(--wbn-text) 74%,transparent)}
+.wbn-take .wbn-tk{margin-right:.45rem;font-weight:600;color:var(--wbn-text)}
+.wbn-empty{margin:1rem 0 0;color:var(--wbn-muted);font-style:italic}
+.wbn-days{margin-top:.5rem}
+.wbn-day{display:grid;grid-template-columns:4.25rem 1fr;gap:1.25rem;padding:1.25rem 0;border-top:1px solid var(--wbn-line);color:inherit!important;text-decoration:none!important}
+.wbn-day:last-child{border-bottom:1px solid var(--wbn-line)}
+.wbn-day:hover .wbn-dtitle{color:var(--wbn-accent)}
+.wbn-date{line-height:1.1}
+.wbn-date b{display:block;font-size:1.75rem;font-weight:300;color:var(--wbn-text)}
+.wbn-date span{font-size:.75rem;color:var(--wbn-muted)}
+.wbn-dtitle{font-size:1.05rem;font-weight:500;line-height:1.5;color:var(--wbn-text)}
+.wbn-den{margin-top:.25rem;font-size:.9rem;line-height:1.55;color:var(--wbn-muted)}
+.wbn-dmeta{margin-top:.45rem;font-size:.8rem;color:var(--wbn-muted)}
+@media (max-width:768px){#wbn-all:checked~.wbn-main .wbn-langs{grid-template-columns:1fr;gap:1.25rem}#wbn-all:checked~.wbn-main .wbn-langs .en{padding-top:1.1rem;border-top:1px dashed var(--wbn-line)}}
+@media (max-width:576px){.wbn-bar{gap:1.1rem}.wbn-title{font-size:1.1rem!important}.wbn-day{grid-template-columns:3rem 1fr;gap:.9rem}.wbn-date b{font-size:1.45rem}}</style> <div class="wbn"> <input type="radio" name="wbn-lang" id="wbn-vi" checked><input type="radio" name="wbn-lang" id="wbn-en"><input type="radio" name="wbn-lang" id="wbn-all"> <div class="wbn-bar" role="group" aria-label="Ngôn ngữ · Language"> <label for="wbn-vi">Tiếng Việt</label><label for="wbn-en">English</label><label for="wbn-all">Song ngữ · Both</label> </div> <div class="wbn-main"> <p class="wbn-lead"><span class="vi">Bản tin hôm nay bàn về việc lặp lớp tích chập, hợp nhất mô hình không cần huấn luyện và cách kiểm soát hành vi của agent.</span><span class="en">Today's digest covers looped convolutions, training-free model merging, and ways to control agent behavior.</span></p> <nav class="wbn-toc" aria-label="Mục lục · Contents"><div> <div class="wbn-eyebrow"> <span class="vi">Paper</span><span class="en">Papers</span> </div> <ol> <li> <b>01</b><a href="#wbn-1">ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</a> </li> <li> <b>02</b><a href="#wbn-2">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a> </li> <li> <b>03</b><a href="#wbn-3">SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video</a> </li> <li> <b>04</b><a href="#wbn-4">Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate</a> </li> </ol> </div> <div> <div class="wbn-eyebrow"> <span class="vi">Mã nguồn mở</span><span class="en">Open source</span> </div> <ol> <li> <b>05</b><a href="#wbn-5">openai/whisper</a> </li> <li> <b>06</b><a href="#wbn-6">anthropics/claude-code-action</a> </li> <li> <b>07</b><a href="#wbn-7">Panniantong/Agent-Reach</a> </li> </ol> </div> <div> <div class="wbn-eyebrow"> <span class="vi">Tin AI</span><span class="en">AI news</span> </div> <ol> <li> <b>08</b><a href="#wbn-8">Endings and Beginnings</a> </li> <li> <b>09</b><a href="#wbn-9">You Can't Force People to Fix Things: An Interview with Colin Percival</a> </li> <li> <b>10</b><a href="#wbn-10">Dedicated cryptanalysis safeguards for Gemini</a> </li> </ol> </div></nav> <section class="wbn-sec"><h2 id="wbn-s1"> <span class="vi">Paper</span><span class="en">Papers</span><span class="wbn-c">4</span> </h2> <article class="wbn-item" id="wbn-1"><div class="wbn-meta"> <b>01</b><span>Papers With Code</span> </div> <h3 class="wbn-title"><a href="https://arxiv.org/abs/2612.37755" target="_blank" rel="noopener">ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Bài viết xem xét liệu mô hình thị giác chạy lặp có cần self-attention hay không. Việc áp dụng lại cùng bộ lọc tích chập cục bộ giúp mở rộng vùng tiếp nhận qua mỗi vòng, và tiêu đề báo cáo ConvNet vượt Transformer khi hai kiến trúc có số tham số ngang nhau.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Đáng đọc nếu bạn đang cân nhắc các kiến trúc thị giác thay thế attention. Khi đọc kết quả, nên đối chiếu thêm chi phí tính toán và độ trễ, vì cân bằng số tham số mới chỉ kiểm soát một yếu tố.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>The paper asks whether looped vision models need self-attention. Reusing the same local convolutional filters expands the receptive field with each iteration, and the title reports that ConvNets outperform Transformers at matched parameter counts.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>This is worth reading if you are weighing alternatives to attention in vision models. Check compute cost and latency as well, since matching parameter counts controls only one factor.</p> </div> </div></article> <article class="wbn-item" id="wbn-2"><div class="wbn-meta"> <b>02</b><span>Papers With Code</span> </div> <h3 class="wbn-title"><a href="https://arxiv.org/abs/2612.38977" target="_blank" rel="noopener">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>CalibFlow đề xuất hợp nhất các mô hình chuyên biệt có chung checkpoint tiền huấn luyện mà không cần huấn luyện lại. Phần giới thiệu nêu hai khó khăn: cập nhật trọng số giữa các miền có thể chồng lấn và khác nhau nhiều về độ lớn, còn hồi quy chỉ dựa trên activation có thể khuếch đại sai lệch theo các hướng ít được lấy mẫu.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Đáng đọc nếu bạn muốn giữ năng lực của từng mô hình chuyên biệt sau khi hợp nhất. Phần trích dừng ở giữa mô tả phương pháp, nên chưa đủ để đánh giá hiệu quả thực nghiệm.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>CalibFlow proposes a training-free way to merge specialist models that share a pretrained checkpoint. The introduction identifies two challenges: weight updates can overlap across domains and differ substantially in magnitude, while activation-only regression can amplify drift along poorly sampled directions.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>This is worth reading if you want to preserve specialist capabilities after merging. The excerpt cuts off during the method description, so it gives too little evidence to assess empirical performance.</p> </div> </div></article> <article class="wbn-item" id="wbn-3"><div class="wbn-meta"> <b>03</b><span>Papers With Code</span> </div> <h3 class="wbn-title"><a href="https://sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515" target="_blank" rel="noopener">SenseTime Open-Sources SenseNova Decision 4B, a Lightweight AI Model Enables Millisecond-Level Decision-Making Across Text, Images, and Video</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>SenseTime công bố SenseNova Decision 4B, mô hình mở xử lý văn bản, ảnh và video để ra quyết định theo chỉ dẫn ngôn ngữ tự nhiên. Hãng công bố thời gian ra quyết định ở mức mili giây và nêu hai ứng dụng là hạn chế thao tác ngoài ý muốn của agent và tìm thời điểm cụ thể trong video dài.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Người xây agent đa phương thức có thể xem đây là một ứng viên cho bước kiểm tra trước khi thực thi. Phần mô tả không nêu phần cứng hay độ dài đầu vào dùng để đo độ trễ.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>SenseTime announced SenseNova Decision 4B, an open model that processes text, images, and video to make decisions from natural-language instructions. The company reports millisecond-scale decision times and cites preventing unintended agent actions and locating specific moments in long videos as use cases.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>Teams building multimodal agents could consider it for checks before execution. The description gives no hardware or input-length details for the latency claim.</p> </div> </div></article> <article class="wbn-item" id="wbn-4"><div class="wbn-meta"> <b>04</b><span>Hugging Face Trending</span> </div> <h3 class="wbn-title"><a href="https://huggingface.co/papers/2612.39353" target="_blank" rel="noopener">Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Multivac-RSI đề xuất một nền tảng kết nối thuật toán cải tiến với môi trường thực nghiệm cho nhiều loại đối tượng và mục tiêu. Thiết kế ghép Unified Loop với Unified Gate, trong đó vòng lặp cho phép kết hợp và viết lại các thuật toán tiến hóa trong quá trình chạy.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Đáng đọc với nhóm nghiên cứu tự động hóa thí nghiệm, nhất là khi muốn xem các bước cải tiến được đánh giá và chấp nhận ra sao. Phần trích chưa mô tả đủ cơ chế của Unified Gate.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Multivac-RSI proposes a platform that connects improvement algorithms to experimental environments across different kinds of objects and goals. Its design pairs a Unified Loop with a Unified Gate, with the loop supporting composition and dynamic rewriting of evolutionary algorithms.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>This is worth reading for research teams automating experiments, especially if they want to see how proposed improvements are evaluated and accepted. The excerpt provides little detail on how the Unified Gate works.</p> </div> </div></article> </section> <section class="wbn-sec"><h2 id="wbn-s2"> <span class="vi">Mã nguồn mở</span><span class="en">Open source</span><span class="wbn-c">3</span> </h2> <article class="wbn-item" id="wbn-5"><div class="wbn-meta"> <b>05</b><span>GitHub Trending</span> </div> <h3 class="wbn-title"><a href="https://github.com/openai/whisper" target="_blank" rel="noopener">openai/whisper</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Whisper là dự án nhận dạng tiếng nói nhắm tới khả năng hoạt động ổn định nhờ học có giám sát yếu ở quy mô lớn. Kho mã xuất hiện trong danh sách GitHub Trending của ngày.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Đây là một ứng viên làm mốc so sánh nếu bạn đánh giá hệ thống chuyển lời nói thành văn bản. Mô tả chỉ nêu hướng huấn luyện, vì vậy nên kiểm tra trực tiếp độ chính xác và độ trễ trên dữ liệu bạn quan tâm.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Whisper is a speech recognition project that uses large-scale weak supervision to improve robustness. The repository appears in the day's GitHub Trending list.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>It is a candidate baseline for speech-to-text evaluation. The description gives the training approach, so measure accuracy and latency on the data you care about.</p> </div> </div></article> <article class="wbn-item" id="wbn-6"><div class="wbn-meta"> <b>06</b><span>GitHub Trending</span> </div> <h3 class="wbn-title"><a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">anthropics/claude-code-action</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Kho mã của Anthropic xuất hiện trong danh sách GitHub Trending. Tên kho gợi ý một GitHub Action dành cho Claude Code.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Nhận định về chức năng chỉ dựa vào tên kho. Nếu bạn nghiên cứu cách đưa agent viết mã vào quy trình CI, tài liệu của dự án là nơi để kiểm tra các điểm kích hoạt và quyền mà action yêu cầu.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Anthropic's repository appears in GitHub Trending. Its name suggests a GitHub Action for Claude Code.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>The functional description is based on the repository name alone. If you study how coding agents fit into CI, the project documentation is where to check the supported triggers and required permissions.</p> </div> </div></article> <article class="wbn-item" id="wbn-7"><div class="wbn-meta"> <b>07</b><span>Trendshift.io</span> </div> <h3 class="wbn-title"><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Trendshift đưa Agent-Reach vào danh sách kho mã Python đang nổi. Phần mô tả được cung cấp chỉ nêu ngôn ngữ và tình trạng thịnh hành của dự án.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Mối liên hệ với hệ sinh thái agent chỉ được suy ra từ tên kho. Khi khảo sát công cụ cho agent, nên xem README để xác định kho mã giải quyết bài toán gì trước khi đưa vào danh sách thử nghiệm.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Trendshift lists Agent-Reach as a trending Python repository. The supplied description gives only the language and its trending status.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>Its connection to the agent ecosystem is inferred from the repository name alone. If you are surveying agent tools, check the README to establish what problem it solves before adding it to an evaluation.</p> </div> </div></article> </section> <section class="wbn-sec"><h2 id="wbn-s3"> <span class="vi">Tin AI</span><span class="en">AI news</span><span class="wbn-c">3</span> </h2> <article class="wbn-item" id="wbn-8"><div class="wbn-meta"> <b>08</b><span>Simon Willison (LLM &amp; Claude)</span> </div> <h3 class="wbn-title"><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">Endings and Beginnings</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Simon Willison giới thiệu bài tổng kết cuối năm của Armin Ronacher về thực trạng phát triển phần mềm với agent và những việc cần làm tiếp theo. Willison chia sẻ mối lo của Ronacher về việc những người chọn đứng ngoài làn sóng này có thể ít được lắng nghe hơn trong cuộc thảo luận.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Bài phù hợp với người đang nghiên cứu cách các nhóm tiếp nhận công cụ agent. Góc nhìn của những người chọn đứng ngoài có thể gợi ý những câu hỏi mà khảo sát người dùng hiện tại dễ bỏ sót.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Simon Willison highlights Armin Ronacher's year-end review of agentic engineering and what needs to happen next. Willison shares Ronacher's concern that people who opt out may be heard less in the discussion.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>This is relevant to researchers studying how teams adopt agent tools. The perspectives of people who opt out may surface questions that surveys of current users miss.</p> </div> </div></article> <article class="wbn-item" id="wbn-9"><div class="wbn-meta"> <b>09</b><span>Simon Willison (LLM &amp; Claude)</span> </div> <h3 class="wbn-title"><a href="https://simonwillison.net/2026/Dec/27/hn-51072289/" target="_blank" rel="noopener">You Can't Force People to Fix Things: An Interview with Colin Percival</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Mục của Simon Willison dẫn tới bình luận của ông trong cuộc thảo luận về bài phỏng vấn Colin Percival. Willison cho biết ông ít chấp nhận nợ kỹ thuật hơn kể từ khi bắt đầu sử dụng nhiều agent viết mã.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Đây là một quan sát cá nhân có thể gợi ý câu hỏi nghiên cứu về cách agent thay đổi quyết định xử lý nợ kỹ thuật của lập trình viên. Phần trích không đo tác động lên chất lượng mã hay thời gian bảo trì.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>Simon Willison's post points to his comment in a discussion of an interview with Colin Percival. Willison says his tolerance for technical debt fell after he started relying heavily on coding agents.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>The personal observation suggests a research question about how agents change developers' decisions about addressing technical debt. The excerpt gives no measurements of code quality or maintenance time.</p> </div> </div></article> <article class="wbn-item" id="wbn-10"><div class="wbn-meta"> <b>10</b><span>Google DeepMind Blog</span> </div> <h3 class="wbn-title"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Dedicated cryptanalysis safeguards for Gemini</a></h3> <div class="wbn-langs"> <div class="vi" lang="vi"> <div class="wbn-lh">Tiếng Việt</div> <p>Tiêu đề bài đăng của Google DeepMind cho biết Gemini có các biện pháp bảo vệ riêng đối với yêu cầu phân tích mật mã. Danh sách ứng viên chỉ cung cấp tiêu đề, nên chưa rõ những biện pháp này áp dụng cho các trường hợp nào.</p> <p class="wbn-take"><span class="wbn-tk">Nhận xét</span>Chỉ dựa vào tiêu đề, mục này đáng theo dõi nếu bạn nghiên cứu cách đánh giá biện pháp an toàn theo từng lĩnh vực. Cần đọc bài gốc để biết phạm vi áp dụng và cách đánh giá.</p> </div> <div class="en" lang="en"> <div class="wbn-lh">English</div> <p>The Google DeepMind headline says Gemini has dedicated safeguards for cryptanalysis requests. The candidate list supplies only the headline, leaving the scope of these measures unclear.</p> <p class="wbn-take"><span class="wbn-tk">Take</span>Judging by the headline alone, this is worth following if you study how to evaluate domain-specific safeguards. The original post is needed to establish their scope and how they were evaluated.</p> </div> </div></article> </section> </div> </div> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Mai Xuân Hà. Built with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>, hosted by GitHub Pages. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-news",
+          title: "news",
+          description: "Điểm tin AI mỗi ngày: paper, mã nguồn mở và tin đáng chú ý, tóm tắt và nhận xét bằng tiếng Việt và tiếng Anh. · A daily AI digest of papers, open-source projects and news, summarized with a short take in Vietnamese and English.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "nav-reading",
+          title: "reading",
+          description: "Những paper mình đã và đang đọc.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/reading/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Curriculum vitae.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "news-điểm-tin-ai-10-12-2026-ai-digest-2026-12-10",
+          title: 'Điểm tin AI 10/12/2026 · AI digest 2026-12-10',
+          description: "Hôm nay nổi bật các hướng tối ưu khung điều phối, kỹ năng và bộ nhớ cho agent, mô hình mở đa phương thức MiniMax-M4, cùng tuyên bố chung của OpenAI và Anthropic về lỗ hổng mật mã học. · Today highlights agent harnesses, self-evolving skills, scalable memory, the open-weight multimodal MiniMax-M4 model, and a joint OpenAI-Anthropic statement on cryptography weaknesses.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-10/";
+            },},{id: "news-điểm-tin-ai-11-12-2026-ai-digest-2026-12-11",
+          title: 'Điểm tin AI 11/12/2026 · AI digest 2026-12-11',
+          description: "Embedding đa phương thức cỡ 0.9B đến 35B-A3B, TTS chạy trên thiết bị và tranh luận về hạn chế mô hình mở · Omnimodal embeddings from 0.9B to 35B-A3B, on-device TTS, and debate over restrictions on open-weight models",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-11/";
+            },},{id: "news-điểm-tin-ai-12-12-2026-ai-digest-2026-12-12",
+          title: 'Điểm tin AI 12/12/2026 · AI digest 2026-12-12',
+          description: "Ngày nhiều mã nguồn mở cho huấn luyện LLM cục bộ và bàn luận về kho lưu trữ mô hình mở, cùng một khảo sát về mã hóa 3D · A day of open tooling for local LLM training and discussion of archiving open models, plus a survey on 3D coding",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-12/";
+            },},{id: "news-điểm-tin-ai-13-12-2026-ai-digest-2026-12-13",
+          title: 'Điểm tin AI 13/12/2026 · AI digest 2026-12-13',
+          description: "Ngày nhiều paper về agent và chi phí token, cùng engine suy luận chạy mô hình lớn trên phần cứng phổ thông · A day of agent and token-cost papers, plus an inference engine for running large models on consumer hardware",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-13/";
+            },},{id: "news-điểm-tin-ai-14-12-2026-ai-digest-2026-12-14",
+          title: 'Điểm tin AI 14/12/2026 · AI digest 2026-12-14',
+          description: "Các mục hôm nay xoay quanh hạ tầng suy luận đa mô hình, cách chọn mô hình theo phần cứng và cách quan sát agent khi chúng làm việc. · Today&#39;s picks cover inference infrastructure for multiple model types, matching models to hardware, and observing agents at work.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-14/";
+            },},{id: "news-điểm-tin-ai-15-12-2026-ai-digest-2026-12-15",
+          title: 'Điểm tin AI 15/12/2026 · AI digest 2026-12-15',
+          description: "Bản tin hôm nay tập trung vào hiệu năng suy luận cho tác vụ agent, biểu diễn đa phương thức bằng mã và trọng số DeepSeek Flash. · Today&#39;s digest focuses on inference efficiency for agent workloads, code as a multimodal representation, and DeepSeek Flash weights.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-15/";
+            },},{id: "news-điểm-tin-ai-16-12-2026-ai-digest-2026-12-16",
+          title: 'Điểm tin AI 16/12/2026 · AI digest 2026-12-16',
+          description: "Bản tin hôm nay tập trung vào độ trễ của mô hình, công cụ cho agent và một mô hình tổng hợp tiếng Nhật mở. · Today&#39;s digest focuses on model latency, agent tooling, and an open Japanese speech synthesis model.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-16/";
+            },},{id: "news-điểm-tin-ai-17-12-2026-ai-digest-2026-12-17",
+          title: 'Điểm tin AI 17/12/2026 · AI digest 2026-12-17',
+          description: "Điểm tin hôm nay bàn về nén ngữ cảnh cho agent, mô hình thế giới tương tác và cách đọc kết quả benchmark lập trình. · Today&#39;s digest covers context compaction for agents, interactive world models, and how to interpret coding benchmark results.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-17/";
+            },},{id: "news-điểm-tin-ai-18-12-2026-ai-digest-2026-12-18",
+          title: 'Điểm tin AI 18/12/2026 · AI digest 2026-12-18',
+          description: "Bản tin hôm nay tập trung vào cách huấn luyện và đánh giá agent, cùng các mô hình xử lý video và hội thoại theo luồng. · Today&#39;s digest focuses on agent training and evaluation, alongside models for streaming video and spoken dialogue.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-18/";
+            },},{id: "news-điểm-tin-ai-19-12-2026-ai-digest-2026-12-19",
+          title: 'Điểm tin AI 19/12/2026 · AI digest 2026-12-19',
+          description: "Bản tin hôm nay tập trung vào cách giảm chi phí cho agent và dùng mô hình nhỏ để tạo tài sản 3D hoặc biểu diễn cảnh dưới dạng SVG. · Today’s digest focuses on lowering agent costs and using small models to create 3D assets or represent scenes as SVG.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-19/";
+            },},{id: "news-điểm-tin-ai-20-12-2026-ai-digest-2026-12-20",
+          title: 'Điểm tin AI 20/12/2026 · AI digest 2026-12-20',
+          description: "Bản tin hôm nay tập trung vào RL bất đồng bộ, mô hình cho agent và công cụ xử lý dữ liệu. · Today&#39;s digest focuses on asynchronous RL, models for agents, and data processing tools.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-20/";
+            },},{id: "news-điểm-tin-ai-21-12-2026-ai-digest-2026-12-21",
+          title: 'Điểm tin AI 21/12/2026 · AI digest 2026-12-21',
+          description: "Bản tin tập trung vào bộ tách token có thể huấn luyện, tác tử web mở và hạ tầng phục vụ mô hình. · Today’s digest focuses on trainable tokenizers, open web agents, and infrastructure for running models.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-21/";
+            },},{id: "news-điểm-tin-ai-22-12-2026-ai-digest-2026-12-22",
+          title: 'Điểm tin AI 22/12/2026 · AI digest 2026-12-22',
+          description: "Các nghiên cứu về kiểm chứng và phối hợp agent cùng bài toán giảm chi phí sinh 3D là những điểm đáng đọc hôm nay. · Today’s highlights cover agent verification, coordination, and the cost of 3D generation.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-22/";
+            },},{id: "news-điểm-tin-ai-23-12-2026-ai-digest-2026-12-23",
+          title: 'Điểm tin AI 23/12/2026 · AI digest 2026-12-23',
+          description: "Các mục hôm nay tập trung vào trí nhớ khi suy luận, huấn luyện agent làm việc dài hơi và công cụ để xây dựng, đánh giá agent. · Today’s digest focuses on inference-time memory, training agents for long-running tasks, and tools for building and evaluating agents.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-23/";
+            },},{id: "news-điểm-tin-ai-24-12-2026-ai-digest-2026-12-24",
+          title: 'Điểm tin AI 24/12/2026 · AI digest 2026-12-24',
+          description: "Điểm tin hôm nay tập trung vào ngân sách bộ nhớ của MoE, chi phí suy luận và cách đánh giá các agent. · Today’s digest focuses on MoE memory budgets, inference costs, and how to evaluate agents.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-24/";
+            },},{id: "news-điểm-tin-ai-25-12-2026-ai-digest-2026-12-25",
+          title: 'Điểm tin AI 25/12/2026 · AI digest 2026-12-25',
+          description: "Bản tin hôm nay điểm qua các cách giảm chi phí suy luận và cách đánh giá agent trong thiết kế kỹ thuật, robot và hệ nhiều agent. · Today&#39;s digest covers ways to reduce inference costs and evaluate agents in engineering design, robotics, and multi-agent systems.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-25/";
+            },},{id: "news-điểm-tin-ai-26-12-2026-ai-digest-2026-12-26",
+          title: 'Điểm tin AI 26/12/2026 · AI digest 2026-12-26',
+          description: "Các nghiên cứu hôm nay tập trung vào hiệu năng xử lý hình ảnh trực tuyến và cách tổ chức, đánh giá agent. · Today&#39;s papers focus on efficient visual streaming and on how agents are organized and evaluated.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-26/";
+            },},{id: "news-điểm-tin-ai-27-12-2026-ai-digest-2026-12-27",
+          title: 'Điểm tin AI 27/12/2026 · AI digest 2026-12-27',
+          description: "Bản tin hôm nay tập trung vào mô hình dùng khối lặp, hiệu quả tính toán và công cụ vận hành agent. · Today’s digest focuses on looped models, computational efficiency, and tools for running agents.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-27/";
+            },},{id: "news-điểm-tin-ai-28-12-2026-ai-digest-2026-12-28",
+          title: 'Điểm tin AI 28/12/2026 · AI digest 2026-12-28',
+          description: "Bản tin hôm nay bàn về việc lặp lớp tích chập, hợp nhất mô hình không cần huấn luyện và cách kiểm soát hành vi của agent. · Today&#39;s digest covers looped convolutions, training-free model merging, and ways to control agent behavior.",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-28/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%61%69%78%75%61%6E%68%61%74%68%6D@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/maihathm", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/hà-mai-89ab92175", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
